@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oi meu pretinho 🤎</title>
+  <style>
+    /* 🌈 Fundo animado */
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f8c8dc, #a0c4ff, #f6d5f7);
+      background-size: 400% 400%;
+      animation: gradientMove 12s ease infinite;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ✨ Textos */
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      color: #ff4d6d;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
+      animation: fadeInUp 1s ease-out;
+    }
+
+    p {
+      font-size: 1.1rem;
+      margin-bottom: 25px;
+      color: #333;
+      animation: fadeInUp 1.4s ease-out;
+    }
+
+    /* 💖 Galeria */
+    .fotos {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      animation: fadeInUp 1.8s ease-out;
+    }
+
+    .fotos img {
+      width: 140px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 4px solid white;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .fotos img:hover {
+      transform: scale(1.1);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    /* 🎵 Botão */
+    a {
+      margin-top: 30px;
+      text-decoration: none;
+      background: linear-gradient(90deg, #ff7eb9, #91e0ff);
+      color: white;
+      padding: 14px 30px;
+      border-radius: 40px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      animation: fadeInUp 2.2s ease-out;
+    }
+
+    a:hover {
+      background: linear-gradient(90deg, #ffa7d1, #b8ebff);
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    /* 💞 Animações */
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 💙💗 Corações caindo */
+    .heart {
+      position: fixed;
+      top: -10px;
+      font-size: 18px;
+      opacity: 0.8;
+      animation: fall linear forwards;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) translateX(var(--x-move)) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* 📱 Responsividade */
+    @media (max-width: 600px) {
+      h1 { font-size: 1.8rem; }
+      p { font-size: 1rem; }
+      .fotos img {
+        width: 110px;
+        height: 110px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Oi meu pretinho 🤎</h1>
+  <p>Todas essas músicas me fazem lembrar de nós dois 💕</p>
+
+  <div class="fotos">
+    <img src="foto1.jpg" alt="Foto 1">
+    <img src="foto2.jpg" alt="Foto 2">
+    <img src="foto3.jpg" alt="Foto 3">
+  </div>
+
+  <a href="https://open.spotify.com/playlist/3FPqbwdM0b9CuJp8W5tVGG?si=8kYn_g7VQIW_xbmbV-bBHg" target="_blank">
+    🎶 Ouvir Playlist
+  </a>
+
+  <script>
+    // Função para criar corações azuis e rosas
+    function criarCoracao() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+
+      // emoji de coração
+      const cores = ["💗", "💙"];
+      heart.textContent = cores[Math.floor(Math.random() * cores.length)];
+
+      // posição e movimento aleatórios
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 16 + 14 + "px";
+      heart.style.setProperty("--x-move", `${Math.random() * 60 - 30}px`);
+      heart.style.animationDuration = Math.random() * 5 + 5 + "s";
+      heart.style.animationDelay = Math.random() * 2 + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 8000);
+    }
+
+    setInterval(criarCoracao, 300);
+  </script>
+</body>
+</html>
